@@ -8,3 +8,14 @@ COMFY STORE (React.js with TS, TailwindCSS, Shadcn/ui, RTK and React Router)
         $ npm install                           // Install dependencies
         $ npm run dev                           // Run app
         $ npm install && npm run dev            // Install dependencies and run app (optional)
+
+    - Install dependencies
+        + All libraries (optional)
+            $ npm install @reduxjs/toolkit react-redux react-router-dom axios
+
+    - Remove dependencies
+        + Regular dependencies
+            $ npm uninstall {{PACKAGE_NAME}}
+        + Development dependencies 
+            $ npm uninstall {{PACKAGE_NAME}} --save-dev
+            $ npm uninstall {{PACKAGE_NAME}} -D
