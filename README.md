@@ -1,1 +1,13 @@
 # COMFY STORE (React.js with TS, TailwindCSS, Shadcn/ui, RTK and React Router)
+
+## React
+
+[React](https://react.dev/) (React.js) is an open-source JavaScript library used to build user interfaces, especially for fast and interactive web application.
+
+## TypeScript
+
+[TypeScript](https://www.typescriptlang.org/) is an open-source programming language developed by Microsoft that extends JavaScript by adding static typing and advanced development features.
+
+## VITE
+
+[Vite](https://vite.dev/) is a modern fronted build tool that provides a fast development environment and optimized production builds for we applications.
