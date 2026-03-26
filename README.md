@@ -11,3 +11,7 @@
 ## VITE
 
 [Vite](https://vite.dev/) is a modern fronted build tool that provides a fast development environment and optimized production builds for we applications.
+
+## TailwindCSS
+
+[TailwindCSS](https://tailwindcss.com/) is a utility-first CSS framework that lets developers build modern user interfaces by applying small, single-purpose classes directly in HTML or JSX.
