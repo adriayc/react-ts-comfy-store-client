@@ -1,5 +1,5 @@
 function App() {
-  return <div>Comfy Store - TypeScript</div>;
+  return <h1 className="text-7xl fond-bold">Comfy Store - TypeScript</h1>;
 }
 
 export default App;

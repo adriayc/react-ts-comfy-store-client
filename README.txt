@@ -13,6 +13,9 @@ COMFY STORE (React.js with TS, TailwindCSS, Shadcn/ui, RTK and React Router)
         + All libraries (optional)
             $ npm install @reduxjs/toolkit react-redux react-router-dom axios
 
+        + Tailwind CSS (Using Vite)
+            $ npm install tailwindcss @tailwindcss/vite
+
     - Remove dependencies
         + Regular dependencies
             $ npm uninstall {{PACKAGE_NAME}}
