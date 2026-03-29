@@ -1,6 +1,20 @@
 import { Button } from '@/components/ui/button';
 // RTK
 import { useAppSelector } from './hook';
+// Pages
+import {
+  HomeLayout,
+  Landing,
+  Error,
+  Products,
+  SingleProduct,
+  Cart,
+  About,
+  Register,
+  Login,
+  Checkout,
+  Orders,
+} from './pages';
 
 function App() {
   const { name } = useAppSelector((state) => state.userState);
@@ -16,6 +30,7 @@ function App() {
       >
         Click me
       </Button>
+      <Cart />
     </>
   );
 }
