@@ -19,3 +19,7 @@
 ## Shadcn/ui
 
 [Shadcn/ui](https://ui.shadcn.com/) is a collection of reusable UI components build with React and Tailwind CSS, designed to be copied directly into your project and fully customized.
+
+## Redux Toolkit
+
+[Redux Toolkit](https://redux-toolkit.js.org/) is the official, recommended way to use Redux for managing state in JavaScript applications, especially with React.

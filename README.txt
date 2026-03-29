@@ -22,6 +22,8 @@ COMFY STORE (React.js with TS, TailwindCSS, Shadcn/ui, RTK and React Router)
                 > ? Select a component library Radix
                 > ? Which preset would you like to use? Nova
             $ npx shadcn@latest add button      // Add components (add the Button component)
+        + Redux Toolkit
+            $ npm install @reduxjs/toolkit react-redux
 
     - Remove dependencies
         + Regular dependencies
