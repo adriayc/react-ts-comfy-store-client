@@ -35,8 +35,12 @@ COMFY STORE (React.js with TS, TailwindCSS, Shadcn/ui, RTK and React Router)
             $ npm uninstall {{PACKAGE_NAME}} -D
 
 * Shadcn/ui
+    - Change Theme (URL: https://ui.shadcn.com/create?preset=b1Ymqvgiu)
+        $ npx shadcn@latest init --preset b1Yn96132 --template vite
+            > ? A components.json file already exists. Would you like to overwrite it? › (y/N) y
+            > ? Would you like to re-install existing UI components? › (y/N) y
     - Components
         + Button
-            $ npx shadcn@latest add button 
+            $ npx shadcn@latest add button
         + Dropdown Menu
             $ npx shadcn@latest add dropdown-menu
