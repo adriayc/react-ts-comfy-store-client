@@ -1,5 +1,21 @@
+import { Link } from 'react-router-dom';
+// Components (shadcn/ui)
+import { Button } from '@/components/ui/button';
+
 function Cart() {
-  return <h1 className="text-4xl">Cart Page</h1>;
+  return (
+    <div>
+      <h1 className="text-4xl">Cart Page</h1>
+      <Link to="/" className="text-7xl text-red-900">
+        back home
+      </Link>
+      <div>
+        <Button asChild size="lg">
+          <Link to="/">home button</Link>
+        </Button>
+      </div>
+    </div>
+  );
 }
 
 export default Cart;
