@@ -1,6 +1,4 @@
-import { Button } from '@/components/ui/button';
-// RTK
-import { useAppSelector } from './hook';
+import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 // Pages
 import {
   HomeLayout,
@@ -16,23 +14,19 @@ import {
   Orders,
 } from './pages';
 
-function App() {
-  const { name } = useAppSelector((state) => state.userState);
-  console.log(name);
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Landing />,
+  },
+  {
+    path: '/cart',
+    element: <Cart />,
+  },
+]);
 
-  return (
-    <>
-      <h1 className="text-7xl fond-bold">Comfy Store - TypeScript</h1>
-      <Button
-        variant="destructive"
-        size="lg"
-        onClick={() => console.log('it worked!!!')}
-      >
-        Click me
-      </Button>
-      <Cart />
-    </>
-  );
+function App() {
+  return <RouterProvider router={router} />;
 }
 
 export default App;

@@ -24,6 +24,8 @@ COMFY STORE (React.js with TS, TailwindCSS, Shadcn/ui, RTK and React Router)
             $ npx shadcn@latest add button      // Add components (add the Button component)
         + Redux Toolkit
             $ npm install @reduxjs/toolkit react-redux
+        + React-Router-Dom
+            $ npm i react-router-dom
 
     - Remove dependencies
         + Regular dependencies
