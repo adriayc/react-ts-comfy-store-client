@@ -1,5 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit';
 
+// Theme type
+export type Theme = 'dark' | 'light' | 'system';
+
 const initialState = {
   name: 'theme slice',
 };
