@@ -15,3 +15,7 @@
 ## TailwindCSS
 
 [TailwindCSS](https://tailwindcss.com/) is a utility-first CSS framework that lets developers build modern user interfaces by applying small, single-purpose classes directly in HTML or JSX.
+
+## Shadcn/ui
+
+[Shadcn/ui](https://ui.shadcn.com/) is a collection of reusable UI components build with React and Tailwind CSS, designed to be copied directly into your project and fully customized.

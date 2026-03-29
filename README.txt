@@ -15,6 +15,13 @@ COMFY STORE (React.js with TS, TailwindCSS, Shadcn/ui, RTK and React Router)
 
         + Tailwind CSS (Using Vite)
             $ npm install tailwindcss @tailwindcss/vite
+        + Shadcn/ui (URL: https://ui.shadcn.com/docs/installation/vite)
+            $ npm install -D @types/node        // Install @types/node
+            $ npx shadcn@latest init            // Run the CLI
+                > Ok to proceed? (y) y
+                > ? Select a component library Radix
+                > ? Which preset would you like to use? Nova
+            $ npx shadcn@latest add button      // Add components (add the Button component)
 
     - Remove dependencies
         + Regular dependencies
@@ -22,3 +29,8 @@ COMFY STORE (React.js with TS, TailwindCSS, Shadcn/ui, RTK and React Router)
         + Development dependencies 
             $ npm uninstall {{PACKAGE_NAME}} --save-dev
             $ npm uninstall {{PACKAGE_NAME}} -D
+
+* Shadcn/ui
+    - Components
+        + Button
+            $ npx shadcn@latest add button 
