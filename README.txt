@@ -26,6 +26,8 @@ COMFY STORE (React.js with TS, TailwindCSS, Shadcn/ui, RTK and React Router)
             $ npm install @reduxjs/toolkit react-redux
         + React-Router-Dom
             $ npm i react-router-dom
+        + Axios HTTP
+            $ npm install axios
 
     - Remove dependencies
         + Regular dependencies
