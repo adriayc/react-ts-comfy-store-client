@@ -15,6 +15,8 @@ import {
 } from './pages';
 //Components
 import { ErrorElement } from './components';
+// Loaders
+import { loader as loadingLoader } from './pages/Landing';
 
 const router = createBrowserRouter([
   {
@@ -26,10 +28,7 @@ const router = createBrowserRouter([
         index: true,
         element: <Landing />,
         errorElement: <ErrorElement />,
-        loader: async () => {
-          console.log('landing page');
-          return null;
-        },
+        loader: loadingLoader,
       },
       {
         path: 'products',
