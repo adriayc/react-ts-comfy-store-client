@@ -46,3 +46,6 @@ COMFY STORE (React.js with TS, TailwindCSS, Shadcn/ui, RTK and React Router)
             $ npx shadcn@latest add button
         + Dropdown Menu
             $ npx shadcn@latest add dropdown-menu
+        + Separator
+            $ npx shadcn@latest add separator
+            
