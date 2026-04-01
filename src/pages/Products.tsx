@@ -1,5 +1,26 @@
+import type { LoaderFunction } from 'react-router-dom';
+// Utils
+import { customFetch, type ProductsResponse } from '@/utils';
+// Components
+import { Filters, PaginationContainer, ProductsContainer } from '@/components';
+
+const url = '/products';
+
+// Loader
+export const loader: LoaderFunction = async (): Promise<ProductsResponse> => {
+  const response = await customFetch.get<ProductsResponse>(url);
+  console.log(response);
+  return { ...response.data };
+};
+
 function Products() {
-  return <h1 className="text-4xl">Products Page</h1>;
+  return (
+    <>
+      <Filters />
+      <ProductsContainer />
+      <PaginationContainer />
+    </>
+  );
 }
 
 export default Products;
