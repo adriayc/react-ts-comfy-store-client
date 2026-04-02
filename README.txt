@@ -52,3 +52,5 @@ COMFY STORE (React.js with TS, TailwindCSS, Shadcn/ui, RTK and React Router)
             $ npx shadcn@latest add card
         + Carousel
             $ npx shadcn@latest add carousel
+        + Skeleton
+            $ npx shadcn@latest add skeleton
