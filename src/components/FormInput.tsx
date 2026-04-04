@@ -15,7 +15,13 @@ function FormInput({ label, type, name, defaultValue }: FormInputProps) {
       <FieldLabel htmlFor={name} className="capitalize">
         {label || name}
       </FieldLabel>
-      <Input type={type} name={name} id={name} defaultValue={defaultValue} />
+      <Input
+        type={type}
+        name={name}
+        id={name}
+        defaultValue={defaultValue}
+        className="bg-background"
+      />
     </Field>
   );
 }
