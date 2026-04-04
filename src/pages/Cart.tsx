@@ -7,12 +7,11 @@ import { Button } from '@/components/ui/button';
 import { CartItemsList, CartTotals, SectionTitle } from '@/components';
 
 function Cart() {
-  // Temp
-  const user = null;
-
+  const user = useAppSelector((state) => state.userState.user);
   const numItemsInCart = useAppSelector(
     (state) => state.cartState.numItemsInCart,
   );
+
   if (numItemsInCart === 0) {
     return <SectionTitle text="Empty cart" />;
   }
@@ -25,15 +24,13 @@ function Cart() {
         </div>
         <div className="lg:col-span-4 lg:pl-4">
           <CartTotals />
-          {user ? (
-            <Button asChild className="mt-8 w-full">
+          <Button asChild className="mt-8 w-full">
+            {user ? (
               <Link to="/checkout">Proceed to checkout</Link>
-            </Button>
-          ) : (
-            <Button asChild className="mt-8 w-full">
+            ) : (
               <Link to="/login">Please Login</Link>
-            </Button>
-          )}
+            )}
+          </Button>
         </div>
       </div>
     </>

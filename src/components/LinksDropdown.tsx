@@ -1,5 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { AlignLeft } from 'lucide-react';
+// RTK
+import { useAppSelector } from '@/hook';
 // Utils
 import { links } from '@/utils';
 // Components (shadcn/ui)
@@ -12,6 +14,8 @@ import {
 import { Button } from '@/components/ui/button';
 
 function LinksDropdown() {
+  const user = useAppSelector((state) => state.userState.user);
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild className="lg:hidden">
@@ -26,6 +30,10 @@ function LinksDropdown() {
         sideOffset={25}
       >
         {links.map((link) => {
+          const restrictedRoutes =
+            link.href === 'checkout' || link.href === 'orders';
+
+          if (restrictedRoutes && !user) return null;
           return (
             <DropdownMenuItem key={link.label}>
               <NavLink

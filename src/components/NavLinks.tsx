@@ -1,11 +1,19 @@
 import { NavLink } from 'react-router-dom';
+// RTK
+import { useAppSelector } from '@/hook';
 // Utils
 import { links } from '@/utils';
 
 function NavLinks() {
+  const user = useAppSelector((state) => state.userState.user);
+
   return (
     <div className="hidden lg:flex justify-center items-center gap-x-4">
       {links.map((link) => {
+        const restrictedRoutes =
+          link.href === 'checkout' || link.href === 'orders';
+
+        if (restrictedRoutes && !user) return null;
         return (
           <NavLink
             to={link.href}
