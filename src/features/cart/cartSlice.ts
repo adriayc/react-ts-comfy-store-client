@@ -39,7 +39,10 @@ const cartSlice = createSlice({
       cartSlice.caseReducers.calculateTotals(state);
       toast('Item added to cart');
     },
-    clearCart: () => {},
+    clearCart: () => {
+      localStorage.setItem('cart', JSON.stringify(defaultState)); // Add to LS
+      return defaultState;
+    },
     removeItem: () => {},
     editItem: () => {},
     calculateTotals: (state) => {
