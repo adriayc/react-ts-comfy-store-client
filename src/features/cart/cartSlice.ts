@@ -43,7 +43,17 @@ const cartSlice = createSlice({
       localStorage.setItem('cart', JSON.stringify(defaultState)); // Add to LS
       return defaultState;
     },
-    removeItem: () => {},
+    removeItem: (state, action: PayloadAction<string>) => {
+      const cartID = action.payload;
+      const cartItem = state.cartItems.find((i) => i.cartID === cartID);
+      if (!cartItem) return;
+      state.cartItems = state.cartItems.filter((i) => i.cartID !== cartID);
+      state.numItemsInCart -= cartItem.amount;
+      state.cartTotal -= Number(cartItem.price) * cartItem.amount;
+      // Calculate totals
+      cartSlice.caseReducers.calculateTotals(state);
+      toast('Item removed from the cart');
+    },
     editItem: () => {},
     calculateTotals: (state) => {
       state.tax = 0.1 * state.cartTotal;
