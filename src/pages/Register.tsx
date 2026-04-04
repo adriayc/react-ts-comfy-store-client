@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 // Components
 import { FormInput } from '@/components';
+import SubmitBtn from '@/components/SubmitBtn';
 
 // Action
 export const action: ActionFunction = async ({
@@ -54,9 +55,8 @@ function Register() {
               name="password"
               // defaultValue="secret"
             />
-            <Button type="submit" className="w-full mt-4">
-              Submit
-            </Button>
+            {/* BUTTON */}
+            <SubmitBtn text="Register" className="w-full mt-4" />
             <p className="text-center mt-4">
               Already a member?
               <Button type="button" asChild variant="link">
