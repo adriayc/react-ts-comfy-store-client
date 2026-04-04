@@ -9,7 +9,10 @@ export const constructUrl = ({
   search,
   pathname,
 }: ConstructUrlParams): string => {
-  return '/products';
+  const searchParams = new URLSearchParams(search);
+  searchParams.set('page', pageNumber.toString());
+
+  return `${pathname}?${searchParams.toString()}`;
 };
 
 type ConstructPrevOrNextUrlParams = {
@@ -28,7 +31,13 @@ export const constructPrevOrNextUrl = ({
   prevUrl: string;
   nextUrl: string;
 } => {
-  const prevUrl = '/products';
-  const nextUrl = '/products';
+  let prevPage = currentPage - 1;
+  if (prevPage < 1) prevPage = pageCount;
+  const prevUrl = constructUrl({ pageNumber: prevPage, search, pathname });
+
+  let nextPage = currentPage + 1;
+  if (nextPage > pageCount) nextPage = 1;
+  const nextUrl = constructUrl({ pageNumber: nextPage, search, pathname });
+
   return { prevUrl, nextUrl };
 };
