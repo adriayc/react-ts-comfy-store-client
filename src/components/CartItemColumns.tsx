@@ -1,3 +1,15 @@
+// RTK
+import { useAppDispatch } from '@/hook';
+import { editItem, removeItem } from '@/features/cart/cartSlice';
+// Utils
+import { formatAsDollars } from '@/utils';
+// Types
+import { Mode } from './SelectProductAmount';
+// Components (shadcn/ui)
+import { Button } from './ui/button';
+// Components
+import SelectProductAmount from './SelectProductAmount';
+
 export function FirstColumn({
   title,
   image,
@@ -42,10 +54,37 @@ export function SecondColumn({
   );
 }
 
-export function ThirdColumn() {
-  return <h4>ThirdColumn</h4>;
+export function ThirdColumn({
+  amount,
+  cartID,
+}: {
+  amount: number;
+  cartID: string;
+}) {
+  const dispatch = useAppDispatch();
+
+  const removeItemFromCart = () => {
+    dispatch(removeItem(cartID));
+  };
+
+  const setAmount = (value: number) => {
+    dispatch(editItem({ cartID, amount: value }));
+  };
+
+  return (
+    <div>
+      <SelectProductAmount
+        amount={amount}
+        setAmount={setAmount}
+        mode={Mode.CartItem}
+      />
+      <Button variant="link" className="-ml-2" onClick={removeItemFromCart}>
+        remove
+      </Button>
+    </div>
+  );
 }
 
-export function FourthColumn() {
-  return <h4>FourthColumn</h4>;
+export function FourthColumn({ price }: { price: string }) {
+  return <p className="font-medium sm:ml-auto">{formatAsDollars(price)}</p>;
 }

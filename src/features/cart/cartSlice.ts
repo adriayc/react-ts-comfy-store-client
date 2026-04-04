@@ -1,10 +1,10 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { toast } from 'sonner';
 // Utils
 import type { CartItem, CartState } from '@/utils';
-import { toast } from 'sonner';
 
 const defaultState: CartState = {
-  cartItems: [],
+  cartItems: [] as CartItem[],
   numItemsInCart: 0,
   cartTotal: 0,
   shipping: 500,
