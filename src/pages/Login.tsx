@@ -1,4 +1,11 @@
-import { Form, Link } from 'react-router-dom';
+import { Form, Link, useNavigate } from 'react-router-dom';
+import type { AxiosResponse } from 'axios';
+import { toast } from 'sonner';
+// RTK
+import { useAppDispatch } from '@/hook';
+import { loginUser } from '@/features/user/userSlice';
+// Utils
+import { customFetch } from '@/utils';
 // Components (shadcn/ui)
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -7,8 +14,23 @@ import { FormInput } from '@/components';
 import SubmitBtn from '@/components/SubmitBtn';
 
 function Login() {
-  const loginAsGuestUser = () => {
-    console.log('guest user');
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+
+  const loginAsGuestUser = async (): Promise<void> => {
+    try {
+      const response: AxiosResponse = await customFetch.post('/auth/local', {
+        identifier: 'test@test.com',
+        password: 'secret',
+      });
+      const username = response.data.user.username;
+      const jwt = response.data.jwt;
+      dispatch(loginUser({ username, jwt }));
+      navigate('/');
+    } catch (error) {
+      console.log(error);
+      toast('Login Failed');
+    }
   };
 
   return (
