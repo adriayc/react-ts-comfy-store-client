@@ -46,3 +46,10 @@ export type Params = {
 };
 
 export type ProductsResponseWithParams = ProductsResponse & { params: Params };
+
+// Single Product
+export type SingleProductResponse = {
+  data: Product;
+  // meta: {}; // Warning (Empty object)
+  meta: object;
+};
