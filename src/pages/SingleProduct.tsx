@@ -4,10 +4,14 @@ import { Link, useLoaderData, type LoaderFunction } from 'react-router-dom';
 import {
   customFetch,
   formatAsDollars,
+  type CartItem,
   type SingleProductResponse,
 } from '@/utils';
 // Types
 import { Mode } from '@/components/SelectProductAmount';
+// RTK
+import { useAppDispatch } from '@/hook';
+import { addItem } from '@/features/cart/cartSlice';
 // Components (shadcn/ui)
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -33,8 +37,22 @@ function SingleProduct() {
   const [productColor, setProductColor] = useState(colors[0]);
   const [amount, setAmount] = useState(1);
 
+  const dispatch = useAppDispatch();
+
+  // Cart product
+  const cartProduct: CartItem = {
+    cartID: product.id + productColor,
+    productID: product.id,
+    image,
+    title,
+    price,
+    amount,
+    productColor,
+    company,
+  };
+
   const addToCart = () => {
-    console.log('add to cart');
+    dispatch(addItem(cartProduct));
   };
 
   return (
