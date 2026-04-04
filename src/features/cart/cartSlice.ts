@@ -1,6 +1,7 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 // Utils
-import type { CartState } from '@/utils';
+import type { CartItem, CartState } from '@/utils';
+import { toast } from 'sonner';
 
 const defaultState: CartState = {
   cartItems: [],
@@ -20,11 +21,32 @@ const cartSlice = createSlice({
   name: 'cart',
   initialState: getCartFromLocalStorage(),
   reducers: {
-    addItem: () => {},
+    addItem: (state, action: PayloadAction<CartItem>) => {
+      const newCartItem = action.payload;
+      const item = state.cartItems.find((i) => i.cartID === newCartItem.cartID);
+      if (item) {
+        item.amount += newCartItem.amount;
+      } else {
+        state.cartItems.push(newCartItem);
+      }
+
+      state.numItemsInCart += newCartItem.amount;
+      state.cartTotal += Number(newCartItem.price) * newCartItem.amount;
+      // state.tax = 0.1 * state.cartTotal;
+      // state.orderTotal = state.cartTotal + state.shipping + state.tax;
+      // localStorage.setItem('cart', JSON.stringify(state)); // Add to LS
+      // Calculate totals
+      cartSlice.caseReducers.calculateTotals(state);
+      toast('Item added to cart');
+    },
     clearCart: () => {},
     removeItem: () => {},
     editItem: () => {},
-    calculateTotals: () => {},
+    calculateTotals: (state) => {
+      state.tax = 0.1 * state.cartTotal;
+      state.orderTotal = state.cartTotal + state.shipping + state.tax;
+      localStorage.setItem('cart', JSON.stringify(state)); // Add to LS
+    },
   },
 });
 
