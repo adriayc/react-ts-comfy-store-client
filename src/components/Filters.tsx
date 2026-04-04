@@ -5,9 +5,10 @@ import type { ProductsResponseWithParams } from '@/utils';
 import { Button } from './ui/button';
 // Components
 import FormInput from './FormInput';
+import FormSelect from './FormSelect';
 
 function Filters() {
-  const { params } = useLoaderData() as ProductsResponseWithParams;
+  const { meta, params } = useLoaderData() as ProductsResponseWithParams;
   const { search, category, company, shipping, order, price } = params;
 
   return (
@@ -18,6 +19,27 @@ function Filters() {
         label="search product"
         name="search"
         defaultValue={search}
+      />
+      {/* CATEGORIES */}
+      <FormSelect
+        label="select category"
+        name="category"
+        options={meta.categories}
+        defaultValue={category}
+      />
+      {/* COMPANIES */}
+      <FormSelect
+        label="select company"
+        name="company"
+        options={meta.companies}
+        defaultValue={company}
+      />
+      {/* ORDERS */}
+      <FormSelect
+        label="order by"
+        name="order"
+        options={['a-z', 'z-a', 'high', 'low']}
+        defaultValue={order}
       />
       <Button type="submit" size="sm" className="self-end mb-2">
         Search
