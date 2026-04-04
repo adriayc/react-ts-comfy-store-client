@@ -7,9 +7,15 @@ import { Filters, PaginationContainer, ProductsContainer } from '@/components';
 const url = '/products';
 
 // Loader
-export const loader: LoaderFunction = async (): Promise<ProductsResponse> => {
+export const loader: LoaderFunction = async ({
+  request,
+}): Promise<ProductsResponse> => {
+  const params = Object.fromEntries([
+    ...new URL(request.url).searchParams.entries(),
+  ]);
+
   const response = await customFetch.get<ProductsResponse>(url, {
-    params: { search: 'chair' },
+    params,
   });
   return { ...response.data };
 };
