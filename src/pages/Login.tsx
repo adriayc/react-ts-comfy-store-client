@@ -1,9 +1,16 @@
-import { Form, Link, useNavigate } from 'react-router-dom';
+import {
+  Form,
+  Link,
+  redirect,
+  useNavigate,
+  type ActionFunction,
+} from 'react-router-dom';
 import type { AxiosResponse } from 'axios';
 import { toast } from 'sonner';
 // RTK
 import { useAppDispatch } from '@/hook';
 import { loginUser } from '@/features/user/userSlice';
+import type { ReduxStore } from '@/store';
 // Utils
 import { customFetch } from '@/utils';
 // Components (shadcn/ui)
@@ -12,6 +19,28 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 // Components
 import { FormInput } from '@/components';
 import SubmitBtn from '@/components/SubmitBtn';
+
+// Action
+export const action =
+  (store: ReduxStore): ActionFunction =>
+  async ({ request }): Promise<Response | null> => {
+    const formData = await request.formData();
+    const data = Object.fromEntries(formData);
+    try {
+      const response: AxiosResponse = await customFetch.post(
+        '/auth/local',
+        data,
+      );
+      const username = response.data.user.username;
+      const jwt = response.data.jwt;
+      store.dispatch(loginUser({ username, jwt }));
+      return redirect('/');
+    } catch (error) {
+      console.log(error);
+      toast('Login Failed');
+      return null;
+    }
+  };
 
 function Login() {
   const dispatch = useAppDispatch();
