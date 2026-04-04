@@ -1,17 +1,21 @@
-import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
+// RTK
+import { useAppDispatch, useAppSelector } from '@/hook';
+import { logoutUser } from '@/features/user/userSlice';
+import { clearCart } from '@/features/cart/cartSlice';
 // Components (shadcn/ui)
 import { Button } from './ui/button';
 
 function Header() {
   const navigate = useNavigate();
-  // Temp
-  const [user, setUser] = useState<{ username: string } | null>({
-    username: 'demo user',
-  });
+  const dispatch = useAppDispatch();
+  const user = useAppSelector((state) => state.userState.user);
 
   const handleLogout = () => {
-    setUser(null);
+    dispatch(clearCart());
+    dispatch(logoutUser());
+    toast('Logged out');
     navigate('/');
   };
 
