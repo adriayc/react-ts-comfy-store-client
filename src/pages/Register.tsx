@@ -1,9 +1,17 @@
-import { Form, Link } from 'react-router-dom';
+import { Form, Link, type ActionFunction } from 'react-router-dom';
 // Components (shadcn/ui)
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 // Components
 import { FormInput } from '@/components';
+
+// Action
+export const action: ActionFunction = async ({ request }): Promise<null> => {
+  const formData = await request.formData();
+  const data = Object.fromEntries(formData);
+  console.log(data);
+  return null;
+};
 
 function Register() {
   return (
