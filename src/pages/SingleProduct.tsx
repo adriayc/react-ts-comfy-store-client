@@ -6,6 +6,8 @@ import {
   formatAsDollars,
   type SingleProductResponse,
 } from '@/utils';
+// Types
+import { Mode } from '@/components/SelectProductAmount';
 // Components (shadcn/ui)
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -69,7 +71,11 @@ function SingleProduct() {
             setProductColor={setProductColor}
           />
           {/* AMOUNT */}
-          <SelectProductAmount />
+          <SelectProductAmount
+            mode={Mode.SingleProduct}
+            amount={amount}
+            setAmount={setAmount}
+          />
           {/* CART BUTTON */}
           <Button size="lg" className="mt-10" onClick={addToCart}>
             Add to bag
