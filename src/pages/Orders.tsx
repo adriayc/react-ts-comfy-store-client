@@ -4,6 +4,12 @@ import { toast } from 'sonner';
 import type { ReduxStore } from '@/store';
 // Utils
 import { customFetch, type OrdersResponse } from '@/utils';
+// Components
+import {
+  ComplexPaginationContainer,
+  OrdersList,
+  SectionTitle,
+} from '@/components';
 
 // Loader
 export const loader =
@@ -35,10 +41,18 @@ export const loader =
   };
 
 function Orders() {
-  const { meta, data: orders } = useLoaderData() as OrdersResponse;
-  console.log(orders);
+  const { meta } = useLoaderData() as OrdersResponse;
 
-  return <h1 className="text-4xl">Orders Page</h1>;
+  if (meta.pagination.total < 1) {
+    return <SectionTitle text="Please make an order" />;
+  }
+  return (
+    <>
+      <SectionTitle text="Your Orders" />
+      <OrdersList />
+      <ComplexPaginationContainer />
+    </>
+  );
 }
 
 export default Orders;

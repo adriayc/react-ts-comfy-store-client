@@ -62,3 +62,5 @@ COMFY STORE (React.js with TS, TailwindCSS, Shadcn/ui, RTK and React Router)
             $ npx shadcn@latest add sonner
         + React-Icons (Radix-ui)
             $ npm i @radix-ui/react-icons
+        + Table
+            $ npx shadcn@latest add table
