@@ -6,19 +6,27 @@ import {
   SelectValue,
 } from './ui/select';
 
-export enum Mode {
-  SingleProduct = 'singleProduct',
-  CartItem = 'cartItem',
-}
+// Build warning (npm run build): This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+// export enum Mode {
+//   SingleProduct = 'singleProduct',
+//   CartItem = 'cartItem',
+// }
+export const Mode = {
+  SingleProduct: 'singleProduct',
+  CartItem: 'cartItem',
+} as const;
+export type Mode = (typeof Mode)[keyof typeof Mode];
 
 type SelectProductAmountProps = {
-  mode: Mode.SingleProduct;
+  // mode: Mode.SingleProduct;
+  mode: typeof Mode.SingleProduct;
   amount: number;
   setAmount: React.Dispatch<React.SetStateAction<number>>;
 };
 
 type SelectCartItemAmountProps = {
-  mode: Mode.CartItem;
+  // mode: Mode.CartItem;
+  mode: typeof Mode.CartItem;
   amount: number;
   setAmount: (value: number) => void;
 };
